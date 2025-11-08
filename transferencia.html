@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Datos de Transferencia - Stephanie Marchese</title>
+<style>
+  body {
+    font-family: sans-serif;
+    text-align: center;
+    margin-top: 20%;
+    background-color: #f7f7f7;
+  }
+  .msg {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: inline-block;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+</style>
+</head>
+<body>
+<div class="msg">
+  <h3>Copiando datos al portapapeles...</h3>
+  <p>Si no ves el mensaje, manten presionado aquí y copia manualmente.</p>
+</div>
+
+<script>
+const datos = `Banco: Banco de Chile
+Cuenta: 00-101-26784-03
+Tipo: Corriente
+RUT: 17.534.274-5
+Nombre: Stephanie Marchese
+Correo: smarchesep@gmail.com`;
+
+navigator.clipboard.writeText(datos)
+  .then(() => {
+    document.querySelector(".msg").innerHTML = "<h3>✅ Datos copiados al portapapeles</h3><p>Pegálos directamente en tu app bancaria.</p>";
+  })
+  .catch(() => {
+    document.querySelector(".msg").innerHTML = "<h3>⚠️ No se pudo copiar automáticamente</h3><p>Manten presionado y copia manualmente.</p>";
+  });
+</script>
+</body>
+</html>
